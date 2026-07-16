@@ -6,6 +6,6 @@
 //    절대 넣으면 안 되는 것: service_role 키 (마스터키)
 
 const CONFIG = {
-  SUPABASE_URL: "",      // 예: https://xxxx.supabase.co
-  SUPABASE_ANON_KEY: "", // anon public 키
+  SUPABASE_URL: "https://ntvntpnudkspvygjjdln.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_DFsCNZ2lVB26bpkn-WA6_g_BnvX4A0c", // publishable(공개용) 키
 };
