@@ -1,0 +1,213 @@
+/* ============================================================
+   다이어트 처방전 💊🎀 — 귀엽고 여자여자한 파스텔 무드
+   모바일 우선 · 세로 화면 기준
+   ============================================================ */
+
+:root {
+  --pink: #ff8fb1;          /* 포인트 체리핑크 */
+  --pink-soft: #ffd6e4;     /* 연핑크 */
+  --cream: #fff7fb;         /* 크림 배경 */
+  --lavender: #efe3ff;      /* 라벤더 서브 */
+  --ink: #6b4a5a;           /* 부드러운 글자색 */
+  --ink-soft: #9c8091;
+  --white: #ffffff;
+  --radius: 24px;
+  --shadow: 0 10px 30px rgba(255, 143, 177, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(160deg, var(--cream) 0%, var(--pink-soft) 55%, var(--lavender) 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Pretendard", -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  line-height: 1.6;
+}
+
+#app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 22px 96px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 24px;
+  text-align: center;
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hidden { display: none !important; }
+
+/* ---------- 타이포 ---------- */
+h1 {
+  font-size: 26px;
+  margin: 8px 0 12px;
+  color: var(--pink);
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-size: 21px;
+  margin: 6px 0 22px;
+  color: var(--ink);
+  letter-spacing: -0.4px;
+}
+.desc { font-size: 15px; color: var(--ink-soft); margin: 6px 0 24px; }
+.oneline { font-size: 16px; font-weight: 700; color: var(--pink); margin: 4px 0 14px; }
+.tiny { font-size: 13px; color: var(--ink-soft); }
+.emoji-big { font-size: 76px; line-height: 1; margin-bottom: 6px; }
+.sparkle { display: inline-block; animation: wiggle 1.6s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 999px;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+.btn.primary {
+  background: linear-gradient(135deg, #ffa6c4, var(--pink));
+  color: var(--white);
+  box-shadow: 0 8px 18px rgba(255, 143, 177, 0.4);
+}
+.btn.primary:active { transform: scale(0.97); }
+.btn.primary:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+.btn.ghost {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 2px solid var(--pink-soft);
+}
+.btn.ghost:active { transform: scale(0.97); }
+
+/* ---------- 질문 진행 ---------- */
+.progress {
+  width: 100%;
+  height: 12px;
+  background: var(--pink-soft);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ffc0d6, var(--pink));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.q-count { font-size: 14px; font-weight: 700; color: var(--pink); margin: 0 0 4px; }
+
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choices button {
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 2px solid var(--pink-soft);
+  border-radius: 18px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 15.5px;
+  font-family: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.1s ease, background 0.1s ease;
+}
+.choices button:hover { border-color: var(--pink); }
+.choices button:active {
+  transform: scale(0.98);
+  background: var(--pink-soft);
+  border-color: var(--pink);
+}
+
+/* ---------- 결과 카드 ---------- */
+.result-label { font-size: 14px; color: var(--ink-soft); margin: 0; }
+.card {
+  background: var(--white);
+  border: 2px solid var(--pink-soft);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin: 14px 0;
+  text-align: left;
+}
+.card-title { font-size: 14px; font-weight: 800; color: var(--pink); margin: 0 0 8px; }
+.goal { font-size: 18px; font-weight: 800; color: var(--ink); margin: 0; }
+.gauge { font-size: 22px; margin: 0 0 4px; letter-spacing: 2px; }
+.rx-line { font-size: 14.5px; margin: 6px 0; color: var(--ink); }
+.rx-line b {
+  display: inline-block;
+  min-width: 74px;
+  color: var(--pink);
+  font-weight: 800;
+}
+.match {
+  background: var(--lavender);
+  border-radius: 16px;
+  padding: 14px;
+  font-size: 14.5px;
+  margin: 14px 0;
+  text-align: left;
+}
+.match .good b { color: #e06a95; }
+.match p { margin: 4px 0; }
+.motive {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--pink);
+  margin: 14px 0 6px;
+}
+.stats {
+  font-size: 14px;
+  color: var(--ink-soft);
+  background: var(--pink-soft);
+  border-radius: 999px;
+  padding: 8px 14px;
+  display: inline-block;
+  margin: 6px 0 14px;
+}
+.note { font-size: 13px; color: var(--ink-soft); margin: 8px 0; }
+
+/* ---------- 하단 안내 ---------- */
+#disclaimer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(4px);
+  padding: 10px 14px;
+  border-top: 1px solid var(--pink-soft);
+}

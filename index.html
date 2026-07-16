@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다이어트 처방전 💊🎀</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- 시작 화면 -->
+    <section id="screen-start" class="screen">
+      <div class="emoji-big">💊</div>
+      <h1>다이어트 처방전 <span class="sparkle">🎀</span></h1>
+      <p class="desc">
+        키·체질·생활습관·추구미를 분석해서<br />
+        <b>나에게 딱 맞는 다이어트</b>를 처방해줄게요 💕
+      </p>
+      <button id="btn-start" class="btn primary">테스트 시작하기 💊</button>
+      <p class="tiny" id="start-stats"></p>
+    </section>
+
+    <!-- 질문 화면 -->
+    <section id="screen-quiz" class="screen hidden">
+      <div class="progress"><div id="progress-bar"></div></div>
+      <p id="q-count" class="q-count"></p>
+      <h2 id="q-text"></h2>
+      <div id="choices" class="choices"></div>
+    </section>
+
+    <!-- 결과 화면 -->
+    <section id="screen-result" class="screen hidden">
+      <p class="result-label" id="r-label">당신의 다이어트 체질은</p>
+      <div id="r-emoji" class="emoji-big"></div>
+      <h1 id="r-name"></h1>
+      <p id="r-oneline" class="oneline"></p>
+      <p id="r-desc" class="desc"></p>
+
+      <div class="card" id="r-goal-card">
+        <p class="card-title">💗 목표 체중 방향</p>
+        <p id="r-goal" class="goal"></p>
+      </div>
+
+      <div class="card" id="r-gauge-card">
+        <p class="card-title">🎀 지금 필요한 관리 정도</p>
+        <p id="r-gauge" class="gauge"></p>
+        <p id="r-gauge-note" class="tiny"></p>
+      </div>
+
+      <div class="card" id="r-rx-card">
+        <p class="card-title">💊 맞춤 처방</p>
+        <p class="rx-line"><b>운동</b> <span id="r-rx-exercise"></span></p>
+        <p class="rx-line"><b>식단·보조제</b> <span id="r-rx-diet"></span></p>
+      </div>
+
+      <div id="r-match" class="match"></div>
+      <p id="r-motive" class="motive"></p>
+      <p id="r-stats" class="stats"></p>
+
+      <button id="btn-share" class="btn primary">🔗 결과 공유 링크 복사</button>
+      <p id="share-note" class="note hidden">🔌 창고 연결 대기 중 — Supabase를 연결하면 켜집니다</p>
+      <button id="btn-retry" class="btn ghost">다시 하기 🔄</button>
+    </section>
+
+  </main>
+
+  <footer id="disclaimer">재미로 보는 테스트예요 🙂 건강 목표는 전문가와 상의하세요 💗</footer>
+
+  <!-- CLAUDE.md 규칙: 로드 순서 고정 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
